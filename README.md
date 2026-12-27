@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hadiskrr/hadiskrr/main/intro/intro-sombre.svg">
-  <img width="100%" alt="Deux mains se tendent vers le nom HADI, qui tourne en 3D" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/main/intro/intro-clair.svg">
-</picture>
+<img width="100%" alt="Deux mains se tendent vers le nom HADI, qui tourne en 3D" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/main/intro/intro.svg">
 
 # Salut, moi c'est Hadi
 
@@ -19,10 +16,8 @@ Envie de voir ce que ça donne ?
 
 ## Ce que je fabrique sur GitHub
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/sombre.svg">
-  <img width="100%" alt="Mes statistiques GitHub : contributions par mois, dépôts et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/clair.svg">
-</picture>
+<a href="https://github.com/hadiskrr?tab=repositories#gh-dark-mode-only"><img width="100%" alt="Mes statistiques GitHub : contributions par mois, dépôts et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/stats-sombre.svg"></a>
+<a href="https://github.com/hadiskrr?tab=repositories#gh-light-mode-only"><img width="100%" alt="Mes statistiques GitHub : contributions par mois, dépôts et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/stats-clair.svg"></a>
 
 ## Ce que je sais faire
 
