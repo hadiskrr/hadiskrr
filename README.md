@@ -16,8 +16,7 @@ Envie de voir ce que ça donne ?
 
 ## Ce que je fabrique sur GitHub
 
-<a href="https://github.com/hadiskrr?tab=repositories#gh-dark-mode-only"><img width="100%" alt="Mes statistiques GitHub : contributions par mois, dépôts et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/stats-sombre.svg"></a>
-<a href="https://github.com/hadiskrr?tab=repositories#gh-light-mode-only"><img width="100%" alt="Mes statistiques GitHub : contributions par mois, dépôts et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/stats-clair.svg"></a>
+<a href="https://github.com/hadiskrr?tab=repositories"><img width="100%" alt="Mes statistiques GitHub : contributions par mois, dépôts et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/stats.svg"></a>
 
 ## Ce que je sais faire
 
