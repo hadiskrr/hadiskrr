@@ -8,20 +8,16 @@ J'ai aussi créé [Web Craft Master](https://github.com/hadiskrr/Web-Craft-Maste
 
 Et pour m'amuser, je dessine en caractères ASCII avec Python. J'ai déjà [un jaguar](https://github.com/hadiskrr/jaguar_ASCII), [une tulipe](https://github.com/hadiskrr/Tulip_ASCII) et [un cœur](https://github.com/hadiskrr/Coeur_ASCII).
 
-Envie de voir ce que ça donne ? Mon portfolio, c'est par ici : **[hadi-s.cloud](https://hadi-s.cloud)**
+Envie de voir ce que ça donne ?
+
+[![Voir mon portfolio](https://img.shields.io/badge/Voir_mon_portfolio_%E2%86%92-2370cd?style=for-the-badge)](https://hadi-s.cloud)
 
 ## Ce que je fabrique sur GitHub
 
-<div align="center">
-
-![Projets](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2Fhadiskrr&query=%24.public_repos&label=Projets%20publics&color=2ea44f&style=for-the-badge&logo=github)
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hadiskrr&theme=tokyonight"><img width="98%" alt="Mes contributions sur un an" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=hadiskrr&theme=github"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hadiskrr&theme=tokyonight"><img width="48.5%" alt="Les langages de mes commits" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=hadiskrr&theme=github"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hadiskrr&utcOffset=1&theme=tokyonight"><img width="48.5%" alt="Les heures où je code" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=hadiskrr&utcOffset=1&theme=github"></picture>
-
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/sombre.svg">
+  <img width="100%" alt="Mes statistiques GitHub : projets, commits par mois et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/clair.svg">
+</picture>
 
 ## Ce que je sais faire
 
