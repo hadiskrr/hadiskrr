@@ -2,13 +2,13 @@
 
 Depuis Paris et sa périphérie, je développe des logiciels, des sites web et des applications à mes heures perdues.
 
-En ce moment, c'est [Bloom](https://hadi-s.cloud) qui m'occupe : un logiciel qui relie les bases de données d'une entreprise, pour tout retrouver au même endroit.
+En ce moment, c'est **Bloom** qui m'occupe : un logiciel qui relie les bases de données d'une entreprise, pour tout retrouver au même endroit.
 
 J'ai aussi créé [Web Craft Master](https://github.com/hadiskrr/Web-Craft-Master), un skill pour Claude. Il aide à créer, auditer et corriger des sites web et des interfaces, au pixel près.
 
 Et pour m'amuser, je dessine en caractères ASCII avec Python. J'ai déjà [un jaguar](https://github.com/hadiskrr/jaguar_ASCII), [une tulipe](https://github.com/hadiskrr/Tulip_ASCII) et [un cœur](https://github.com/hadiskrr/Coeur_ASCII).
 
-Envie de voir ce que ça donne ? Mon site, c'est par ici : **[hadi-s.cloud](https://hadi-s.cloud)**
+Envie de voir ce que ça donne ? Mon portfolio, c'est par ici : **[hadi-s.cloud](https://hadi-s.cloud)**
 
 ## Ce que je fabrique sur GitHub
 
