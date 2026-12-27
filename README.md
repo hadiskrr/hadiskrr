@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hadiskrr/hadiskrr/main/intro/intro-sombre.svg">
+  <img width="100%" alt="Deux mains se tendent vers le nom HADI, qui tourne en 3D" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/main/intro/intro-clair.svg">
+</picture>
+
 # Salut, moi c'est Hadi
 
 Depuis Paris et sa périphérie, je développe des logiciels, des sites web et des applications à mes heures perdues.
@@ -16,7 +21,7 @@ Envie de voir ce que ça donne ?
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/sombre.svg">
-  <img width="100%" alt="Mes statistiques GitHub : projets, commits par mois et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/clair.svg">
+  <img width="100%" alt="Mes statistiques GitHub : contributions par mois, dépôts et langages" src="https://raw.githubusercontent.com/hadiskrr/hadiskrr/stats/clair.svg">
 </picture>
 
 ## Ce que je sais faire
