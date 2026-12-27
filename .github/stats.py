@@ -1,4 +1,4 @@
-"""Dessine la carte de statistiques du profil, en thème clair et en thème sombre."""
+"""Dessine la carte de statistiques du profil, sur fond transparent."""
 import json
 import os
 import sys
@@ -16,13 +16,14 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
 MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.",
                "août", "sept.", "oct.", "nov.", "déc."]
 
+# Texte clair sur GitHub sombre, texte foncé sur GitHub clair. Le README montre l'une ou l'autre.
 THEMES = {
-    "clair": {"bord": "#d1d9e0", "texte": "#1f2328", "doux": "#59636e",
-              "autres": "#8c959f", "Python": "#257de0", "HTML": "#f47230", "JavaScript": "#00b894",
-              "CSS": "#f2a600", "Java": "#ee7fac", "C": "#008a17", "C++": "#6a4ce2"},
-    "sombre": {"bord": "#3d444d", "texte": "#f0f6fc", "doux": "#9198a1",
-               "autres": "#656c76", "Python": "#338ced", "HTML": "#e76624", "JavaScript": "#00a888",
-               "CSS": "#d28e05", "Java": "#e24d8b", "C": "#0aac23", "C++": "#9887ef"},
+    "sombre": {"texte": "#f0f6fc", "doux": "#9198a1", "trait": "#3d444d", "Python": "#338ced", "HTML": "#e76624",
+               "JavaScript": "#00a888", "CSS": "#d28e05", "Java": "#e24d8b", "C": "#0aac23", "C++": "#9887ef",
+               "Autres": "#656c76"},
+    "clair": {"texte": "#1f2328", "doux": "#59636e", "trait": "#d1d9e0", "Python": "#257de0", "HTML": "#f47230",
+              "JavaScript": "#00b894", "CSS": "#f2a600", "Java": "#ee7fac", "C": "#008a17", "C++": "#6a4ce2",
+              "Autres": "#8c959f"},
 }
 LANGAGES = ["Python", "HTML", "JavaScript", "CSS", "Java", "C", "C++"]
 
@@ -106,24 +107,23 @@ def dessiner(s, t, maintenant):
             o.append(f'<path fill="{t["Python"]}" d="M{x:.1f} {bas}v{-(h - 4):.1f}q0-4 4-4h{large - 8}q4 0 4 4v{h - 4:.1f}z"/>')
             texte(centre, round(bas - h - 7, 1), n, 13, "texte", 600, "middle")
         texte(centre, bas + 20, MOIS_COURTS[m - 1], 13, ancre="middle")
-    o.append(f'<path stroke="{t["bord"]}" d="M{M} {bas + .5}h{utile}"/>')
+    o.append(f'<path stroke="{t["trait"]}" d="M{M} {bas + .5}h{utile}"/>')
 
     texte(M, 312, "Les langages que j'écris le plus", 16, "texte", 600)
     total = sum(n for _, n in s["langages"]) or 1
-    couleur = lambda nom: t.get(nom, t["autres"])
     dispo = utile - 2 * (len(s["langages"]) - 1)
     o.append(f'<clipPath id="b"><rect x="{M}" y="328" width="{utile}" height="10" rx="5"/></clipPath><g clip-path="url(#b)">')
     x = M
     for nom, n in s["langages"]:
         w = dispo * n / total
-        o.append(f'<rect x="{x:.1f}" y="328" width="{w:.1f}" height="10" fill="{couleur(nom)}"/>')
+        o.append(f'<rect x="{x:.1f}" y="328" width="{w:.1f}" height="10" fill="{t[nom]}"/>')
         x += w + 2
     o.append("</g>")
     colonne = utile / max(4, len(s["langages"]))
     for i, (nom, n) in enumerate(s["langages"]):
         x = M + i * colonne
         part = round(100 * n / total)
-        o.append(f'<circle cx="{x + 5:.1f}" cy="361" r="5" fill="{couleur(nom)}"/>')
+        o.append(f'<circle cx="{x + 5:.1f}" cy="361" r="5" fill="{t[nom]}"/>')
         texte(x + 16, 366, f"{nom} {part} %" if part else f"{nom} < 1 %", 13)
 
     texte(L - M, 402, f"Mis à jour le {maintenant.day} {MOIS[maintenant.month - 1]} "
@@ -143,7 +143,7 @@ def main():
     maintenant = datetime.now(PARIS)
     stats = resumer(interroger(), maintenant)
     for nom, theme in THEMES.items():
-        (sortie / f"{nom}.svg").write_text(dessiner(stats, theme, maintenant), encoding="utf-8")
+        (sortie / f"stats-{nom}.svg").write_text(dessiner(stats, theme, maintenant), encoding="utf-8")
     print({**stats, "derniere": str(stats["derniere"])})
 
 

@@ -2,7 +2,7 @@
 
     python intro.py chemin/vers/python_ASCII.py     (les mains viennent de ce fichier)
 
-Écrit intro-clair.svg et intro-sombre.svg à côté de ce script. Demande numpy et Pillow.
+Écrit intro.svg à côté de ce script. Demande numpy et Pillow.
 """
 import importlib.util
 import sys
@@ -26,14 +26,10 @@ W, H = COLS * CW, ROWS * CH
 CX, CY = (262 - GAUCHE) * PX, H / 2 - 4
 
 rgb = lambda *c: np.array(c, float) / 255
-THEMES = {
-    "sombre": {"peau": [rgb(74, 42, 30), rgb(146, 92, 62), rgb(212, 156, 112), rgb(250, 212, 170), rgb(255, 243, 224)],
-               "face": [rgb(112, 70, 10), rgb(190, 130, 24), rgb(244, 190, 52), rgb(255, 222, 116), rgb(255, 250, 226)],
-               "tranche": [rgb(70, 36, 8), rgb(130, 74, 14), rgb(188, 116, 26), rgb(228, 160, 56), rgb(255, 214, 130)]},
-    "clair": {"peau": [rgb(58, 28, 18), rgb(110, 62, 40), rgb(160, 100, 68), rgb(194, 136, 98), rgb(212, 164, 128)],
-              "face": [rgb(92, 56, 4), rgb(146, 94, 6), rgb(190, 130, 10), rgb(214, 156, 28), rgb(232, 184, 72)],
-              "tranche": [rgb(62, 32, 4), rgb(100, 56, 6), rgb(140, 84, 10), rgb(172, 110, 22), rgb(196, 138, 50)]},
-}
+# Des tons moyens, visibles sur fond sombre comme sur fond clair : une seule image pour les deux.
+TONS = {"peau": [rgb(128, 80, 56), rgb(152, 98, 68), rgb(182, 122, 84), rgb(206, 146, 104), rgb(222, 166, 126)],
+        "face": [rgb(150, 98, 12), rgb(180, 122, 16), rgb(208, 148, 24), rgb(228, 170, 40), rgb(240, 190, 72)],
+        "tranche": [rgb(120, 70, 14), rgb(146, 88, 18), rgb(172, 106, 24), rgb(194, 126, 36), rgb(212, 148, 58)]}
 NIVEAUX = 11             # nuances par matière
 
 
@@ -63,16 +59,13 @@ def blocs(a, n, m):
     return a.reshape(ROWS, n, COLS, m).transpose(0, 2, 1, 3).reshape(ROWS, COLS, n * m)
 
 
-def en_caracteres(alpha, lum, matiere, theme):
+def en_caracteres(alpha, lum, matiere):
     """Rend {classe de couleur: [(x, y, caractère), ...]}."""
     couvert = blocs(alpha, 6, 3)
     clarte = blocs(alpha * lum, 6, 3)
     plein = couvert.mean(2)
     l = clarte.mean(2) / np.maximum(plein, 1e-6)
-    if theme == "sombre":
-        cible = 0.27 * couvert + 0.86 * clarte
-    else:
-        cible = 1.08 * couvert - 0.64 * clarte
+    cible = 0.30 * couvert + 0.84 * clarte
     ou = np.argwhere(plein > 0.10)
     if not len(ou):
         return {}
@@ -211,10 +204,10 @@ def textes(cellules):
     return "".join(o)
 
 
-def couleurs(theme):
+def couleurs():
     o = []
     for lettre, matiere in zip("pft", ("peau", "face", "tranche")):
-        tons = THEMES[theme][matiere]
+        tons = TONS[matiere]
         for i in range(NIVEAUX):
             k = i / (NIVEAUX - 1) * (len(tons) - 1)
             a = min(int(k), len(tons) - 2)
@@ -223,15 +216,15 @@ def couleurs(theme):
     return "".join(o)
 
 
-def svg(theme, mains, images):
+def svg(mains, images):
     l, h = COLS * 3, ROWS * 6
     n = len(images)
-    bande = "".join(f'<g transform="translate(0 {i * h})">{textes(en_caracteres(*im, theme))}</g>' for i, im in enumerate(images))
-    gauche, droite = (textes(en_caracteres(a, lum, np.zeros_like(a), theme)) for a, lum in mains)
+    bande = "".join(f'<g transform="translate(0 {i * h})">{textes(en_caracteres(*im))}</g>' for i, im in enumerate(images))
+    gauche, droite = (textes(en_caracteres(a, lum, np.zeros_like(a))) for a, lum in mains)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {l} {h}" width="{l}" height="{h}" role="img">'
             f'<title>Deux mains se tendent vers le nom {NOM}, qui tourne en 3D</title><style>'
             "text{font:bold 5.4px ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}"
-            f"{couleurs(theme)}"
+            f"{couleurs()}"
             f".n{{animation:n {DUREE}s steps({n}) infinite}}@keyframes n{{to{{transform:translateY(-{n * h}px)}}}}"
             ".g,.d{animation:g 3.5s cubic-bezier(.45,0,.55,1) infinite alternate}.d{animation-name:d}"
             "@keyframes g{to{transform:translate(-16px,2px)}}@keyframes d{to{transform:translate(16px,-2px)}}"
@@ -255,7 +248,6 @@ def preparer(source):
 
 if __name__ == "__main__":
     mains, images = preparer(sys.argv[1])
-    for theme in THEMES:
-        f = Path(__file__).with_name(f"intro-{theme}.svg")
-        f.write_text(svg(theme, mains, images), encoding="utf-8")
-        print(f.name, f.stat().st_size // 1024, "Ko")
+    f = Path(__file__).with_name("intro.svg")
+    f.write_text(svg(mains, images), encoding="utf-8")
+    print(f.name, f.stat().st_size // 1024, "Ko")
